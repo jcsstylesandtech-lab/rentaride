@@ -161,9 +161,11 @@ function SidebarInner() {
         onMouseLeave={() => setHovering(false)}
         onFocus={() => !docked && setHovering(true)}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHovering(false); }}
-        className={`card no-scrollbar sticky top-4 flex h-[calc(100vh-2rem)] flex-col overflow-y-auto overflow-x-hidden bg-ink/95 p-3 transition-[width] duration-200 ${
+        className={`card sticky top-4 flex h-[calc(100vh-2rem)] flex-col overflow-hidden bg-ink/95 p-3 transition-[width] duration-200 ${
           open ? "w-60" : "w-[72px]"} ${open && !docked ? "shadow-2xl shadow-black/50" : ""}`}
       >
+        {/* Inner scroll area: its scrollbar sits inside the panel's padding, clear of the rounded corners. */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden">
         <div className="mb-6 flex items-center gap-2.5 px-1.5 pt-1">
           <div className="shrink-0"><Logo /></div>
           {open && (
@@ -224,6 +226,7 @@ function SidebarInner() {
               </div>
             )}
           </div>
+        </div>
         </div>
       </aside>
     </div>
