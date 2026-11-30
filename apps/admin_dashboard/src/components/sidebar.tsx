@@ -161,7 +161,7 @@ function SidebarInner() {
         onMouseLeave={() => setHovering(false)}
         onFocus={() => !docked && setHovering(true)}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHovering(false); }}
-        className={`card sticky top-4 flex h-[calc(100vh-2rem)] flex-col overflow-y-auto overflow-x-hidden bg-ink/95 p-3 transition-[width] duration-200 ${
+        className={`card no-scrollbar sticky top-4 flex h-[calc(100vh-2rem)] flex-col overflow-y-auto overflow-x-hidden bg-ink/95 p-3 transition-[width] duration-200 ${
           open ? "w-60" : "w-[72px]"} ${open && !docked ? "shadow-2xl shadow-black/50" : ""}`}
       >
         <div className="mb-6 flex items-center gap-2.5 px-1.5 pt-1">
